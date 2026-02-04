@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Индивидуальные экскурсии | Туры в ОАЭ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🏝️</span>
+                <span class="logo-text">Dubai Tours</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Билеты</a>
+                <a href="individual.html" class="active">Индивидуальные</a>
+                <a href="group.html">Групповые</a>
+            </div>
+            <div class="price-toggle">
+                <button class="toggle-btn active" data-mode="b2c">B2C</button>
+                <button class="toggle-btn" data-mode="b2b">B2B</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Заголовок страницы -->
+    <header class="page-header individual-header">
+        <div class="container">
+            <h1>🚗 Индивидуальные экскурсии</h1>
+            <p class="subtitle">Персональные туры с гидом • Цены за экскурсию</p>
+        </div>
+    </header>
+
+    <!-- Поиск и фильтры -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск экскурсии...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="category-filters" id="categoryFilters">
+                <button class="filter-btn active" data-category="all">Все</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сетка продуктов -->
+    <main class="products-section">
+        <div class="container">
+            <div class="products-grid tours-grid" id="productsGrid">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Загрузка экскурсий...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><strong>📍 Офис:</strong> Дубай, Tecom (Barsha Heights)</p>
+                    <p><strong>🚇 Метро:</strong> Dubai Internet City</p>
+                </div>
+                <div class="footer-contact">
+                    <p>WhatsApp • Telegram • Звонки</p>
+                    <p class="footer-note">Принимаем: AED, USD, RUB, KZT, Крипто</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Dubai Tours • Цены обновляются автоматически</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно деталей -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/sheets-api.js"></script>
+    <script src="js/app-individual.js"></script>
+</body>
+</html>

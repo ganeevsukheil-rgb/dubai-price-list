@@ -1,0 +1,740 @@
+/* ===========================================
+   DUBAI TOURS - Premium Price List Styles
+   =========================================== */
+
+/* CSS Variables - Брендовые цвета */
+:root {
+    --primary: #C9A961;        /* Золотой - основной акцент */
+    --primary-dark: #B08D3E;
+    --primary-light: #E8D5A3;
+    --secondary: #1A1A2E;      /* Тёмно-синий */
+    --secondary-light: #16213E;
+    --accent: #0F3460;         /* Синий акцент */
+    --text-dark: #1A1A2E;
+    --text-light: #6B7280;
+    --text-white: #FFFFFF;
+    --bg-light: #F8F9FA;
+    --bg-white: #FFFFFF;
+    --border: #E5E7EB;
+    --success: #10B981;
+    --error: #EF4444;
+
+    /* Тени */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+    /* Радиусы */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+}
+
+/* Reset и базовые стили */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===========================================
+   НАВИГАЦИЯ
+   =========================================== */
+.navbar {
+    background: var(--secondary);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-lg);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+    background: rgba(201, 169, 97, 0.1);
+}
+
+.nav-links a.active {
+    background: var(--primary);
+    color: var(--secondary);
+    opacity: 1;
+}
+
+.price-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: 4px;
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-white);
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.toggle-btn:hover {
+    opacity: 1;
+}
+
+.toggle-btn.active {
+    background: var(--primary);
+    color: var(--secondary);
+    opacity: 1;
+}
+
+/* ===========================================
+   ЗАГОЛОВОК СТРАНИЦЫ
+   =========================================== */
+.page-header {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    padding: 50px 0 40px;
+    text-align: center;
+    color: var(--text-white);
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-header .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+.individual-header {
+    background: linear-gradient(135deg, #1A1A2E 0%, #2D3A4F 100%);
+}
+
+.group-header {
+    background: linear-gradient(135deg, #0F3460 0%, #1A1A2E 100%);
+}
+
+/* ===========================================
+   ФИЛЬТРЫ И ПОИСК
+   =========================================== */
+.filters-section {
+    background: var(--bg-white);
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 70px;
+    z-index: 50;
+}
+
+.filters-section .container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-size: 16px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.1);
+}
+
+.search-box .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    opacity: 0.5;
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: var(--radius-xl);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.filter-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: var(--text-white);
+    border-color: var(--primary);
+}
+
+/* ===========================================
+   СЕТКА ПРОДУКТОВ
+   =========================================== */
+.products-section {
+    padding: 40px 0 60px;
+    min-height: 60vh;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 25px;
+}
+
+.tours-grid {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+}
+
+/* Карточка продукта */
+.product-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.product-card-header {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    padding: 20px;
+    color: var(--text-white);
+}
+
+.product-card-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.product-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--secondary);
+    padding: 4px 12px;
+    border-radius: var(--radius-xl);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-card-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-description {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-conditions {
+    background: var(--bg-light);
+    padding: 12px 15px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.product-conditions::before {
+    content: "ℹ️ ";
+}
+
+.product-card-footer {
+    padding: 15px 20px;
+    background: var(--bg-light);
+    border-top: 1px solid var(--border);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.price-row:last-child {
+    margin-bottom: 0;
+}
+
+.price-label {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.price-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.price-value .currency {
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+/* Карточка тура (индивидуальные/групповые) */
+.tour-card .product-card-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.price-block {
+    text-align: center;
+    flex: 1;
+}
+
+.price-block-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.price-block-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.price-block-value .currency {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ===========================================
+   ЗАГРУЗКА
+   =========================================== */
+.loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: var(--text-light);
+    font-size: 16px;
+}
+
+/* Нет результатов */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.no-results h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.no-results p {
+    color: var(--text-light);
+}
+
+/* ===========================================
+   МОДАЛЬНОЕ ОКНО
+   =========================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--bg-light);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background: var(--primary);
+    color: var(--text-white);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-header {
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--secondary);
+}
+
+.modal-section {
+    margin-bottom: 20px;
+}
+
+.modal-section h4 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.modal-section p {
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+.modal-prices {
+    background: var(--bg-light);
+    padding: 20px;
+    border-radius: var(--radius-md);
+}
+
+.modal-price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-price-row:last-child {
+    border-bottom: none;
+}
+
+.modal-price-label {
+    font-weight: 500;
+}
+
+.modal-price-value {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+}
+
+/* ===========================================
+   ФУТЕР
+   =========================================== */
+.footer {
+    background: var(--secondary);
+    color: var(--text-white);
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-info p, .footer-contact p {
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.footer-note {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* ===========================================
+   АДАПТИВНОСТЬ
+   =========================================== */
+@media (max-width: 768px) {
+    .navbar .container {
+        justify-content: center;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .products-grid, .tours-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-section {
+        position: static;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .price-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .toggle-btn {
+        flex: 1;
+    }
+
+    .search-box input {
+        padding: 12px 15px 12px 45px;
+        font-size: 14px;
+    }
+
+    .product-card-header h3 {
+        font-size: 1rem;
+    }
+}
+
+/* ===========================================
+   СПЕЦИАЛЬНЫЕ СТИЛИ ДЛЯ ПЕЧАТИ
+   =========================================== */
+@media print {
+    .navbar, .filters-section, .footer, .modal {
+        display: none !important;
+    }
+
+    .products-grid {
+        display: block;
+    }
+
+    .product-card {
+        break-inside: avoid;
+        margin-bottom: 20px;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* ===========================================
+   ОШИБКА ЗАГРУЗКИ
+   =========================================== */
+.error-message {
+    grid-column: 1 / -1;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    text-align: center;
+}
+
+.error-message h3 {
+    color: var(--error);
+    margin-bottom: 10px;
+}
+
+.error-message p {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.retry-btn {
+    background: var(--primary);
+    color: var(--text-white);
+    border: none;
+    padding: 12px 25px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.retry-btn:hover {
+    background: var(--primary-dark);
+}
